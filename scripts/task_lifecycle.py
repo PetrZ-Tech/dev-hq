@@ -110,11 +110,10 @@ def safe_project_id(value: str) -> str:
 
 def resolve_project(path: str) -> Path:
     project = Path(path).resolve()
-    projects_root = PROJECTS_ROOT.resolve()
     if not project.is_dir():
         raise FileNotFoundError(project)
-    if project == projects_root or projects_root not in project.parents:
-        raise ValueError(f"Project must be inside {projects_root}")
+    if project == PROJECTS_ROOT or PROJECTS_ROOT not in project.parents:
+        raise ValueError(f"Project must be inside {PROJECTS_ROOT}")
     return project
 
 

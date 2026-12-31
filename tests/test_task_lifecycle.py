@@ -21,7 +21,7 @@ class LifecycleTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.projects = Path(self.tmp.name) / "Projects"
+        self.projects = (Path(self.tmp.name) / "Projects").resolve()
         self.hq = self.projects / "dev-hq"
         self.project = self.projects / "fixture-project"
         self.project.mkdir(parents=True)
