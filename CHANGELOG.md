@@ -5,6 +5,7 @@
 - Added cross-platform GitHub Actions CI for Ubuntu and Windows on Python 3.11, 3.12 and 3.13.
 - CI compiles Python sources, runs the standard-library `unittest` suite and checks the public release audit.
 - Standardized the documented test command on `unittest`; no third-party test runner is required.
+- Normalized the configured projects root before path-containment checks, fixing Windows temporary-path resolution in lifecycle tests.
 
 ## Unreleased — Public Edition
 
