@@ -6,7 +6,7 @@ Use this checklist when Dev HQ appears unavailable or stale.
 1. Confirm the repository directory exists.
 2. Run `git status --short` if the directory is a Git repository.
 3. Confirm Python is available.
-4. Run `python -m pytest -q` when diagnosing the HQ code itself.
+4. Run `python -m unittest discover -s tests -v` when diagnosing the HQ code itself.
 5. Check whether the watchdog is listening on the configured port.
 6. Open `http://127.0.0.1:<port>/healthz` or `/hq-status`.
 7. Check only the external connectors actually configured for this environment.

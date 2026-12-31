@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — CI and maintenance
+
+- Added cross-platform GitHub Actions CI for Ubuntu and Windows on Python 3.11, 3.12 and 3.13.
+- CI compiles Python sources, runs the standard-library `unittest` suite and checks the public release audit.
+- Standardized the documented test command on `unittest`; no third-party test runner is required.
+
 ## Unreleased — Public Edition
 
 - Created a clean public distribution with no previous private Git history.

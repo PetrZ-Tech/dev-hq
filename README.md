@@ -7,6 +7,7 @@ Dev HQ turns long, tool-heavy ChatGPT development sessions into a staged, recove
 **ChatGPT-first. Codex optional. External coding agents are not required for the core workflow.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CI](https://github.com/PetrZ-Tech/dev-hq/actions/workflows/ci.yml/badge.svg)](https://github.com/PetrZ-Tech/dev-hq/actions/workflows/ci.yml)
 
 ## Why Dev HQ exists
 
@@ -197,7 +198,7 @@ Before publishing changes:
 
 ```powershell
 python scripts\public_release_audit.py --root .
-python -m pytest -q
+python -m unittest discover -s tests -v
 ```
 
 For code/config tasks inside a managed project, Dev HQ also uses its own Quality Gate 2.0 before declaring technical completion.

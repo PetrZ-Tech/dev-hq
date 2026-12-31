@@ -21,7 +21,7 @@ import observed_process as runner
 class AdapterTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
-        self.root = Path(self.tmp.name)
+        self.root = Path(self.tmp.name).resolve()
         self.enterContext(patch.object(adapters, 'PROJECTS_ROOT', self.root))
         self.record = {'run_id': 'fixture'}
         self.operation = op.begin(self.record, kind='plugin', tool='n8n-fixture', label='Controlled', expected_seconds=300, at=1000)
@@ -173,7 +173,7 @@ class NativeRunnerTests(unittest.TestCase):
     def fixture(self):
         if os.name != 'nt': self.skipTest('Native Windows process identity acceptance')
         with tempfile.TemporaryDirectory() as td:
-            root=Path(td);hq=root/'hq';hq.mkdir();runs=hq/'runtime/task-runs';path=runs/'p/run.json';path.parent.mkdir(parents=True)
+            root=Path(td).resolve();hq=root/'hq';hq.mkdir();runs=hq/'runtime/task-runs';path=runs/'p/run.json';path.parent.mkdir(parents=True)
             record={'run_id':'run','operations':{}}
             operation=op.begin(record,kind='terminal',tool='owned-fixture',label='Controlled result',expected_seconds=30)
             path.write_text(json.dumps(record))

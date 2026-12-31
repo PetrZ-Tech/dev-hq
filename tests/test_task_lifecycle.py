@@ -21,7 +21,7 @@ class LifecycleTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.projects = Path(self.tmp.name) / "Projects"
+        self.projects = (Path(self.tmp.name) / "Projects").resolve()
         self.hq = self.projects / "dev-hq"
         self.project = self.projects / "fixture-project"
         self.project.mkdir(parents=True)
@@ -60,6 +60,10 @@ class LifecycleTests(unittest.TestCase):
         with contextlib.redirect_stdout(output):
             code = command(Namespace(run=str(self.run_path), **kwargs))
         return code, json.loads(output.getvalue())
+
+    def test_resolve_project_normalizes_projects_root(self):
+        resolved = self.project.resolve()
+        self.assertEqual(lc.resolve_project(str(self.project)), resolved)
 
     def test_finish_only_completes_technical_work(self):
         code, result = self.invoke(lc.cmd_finish)
